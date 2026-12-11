@@ -1,0 +1,11 @@
+{
+  "name": "ytdl-api",
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
