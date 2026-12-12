@@ -229,6 +229,7 @@ app.get('/status', limiter(20), auth, async (req, res) => {
     active,
     maxJobs: MAX_JOBS,
     proxy: Boolean(PROXY),
+    jsRuntimes: JS_RUNTIMES || 'por defecto',
     cookies: Boolean(cookiesPath),
   });
 });
