@@ -17,7 +17,7 @@ const JOB_TIMEOUT_MS = (Number(process.env.JOB_TIMEOUT_SEC) || 120) * 1000;
 const PROXY = process.env.YTDLP_PROXY || '';                           // ej. http://usuario:clave@host:puerto
 const COOKIES_B64 = process.env.COOKIES_B64 || '';                     // cookies.txt (formato Netscape) en base64
 const AUTO_UPDATE = process.env.AUTO_UPDATE !== 'false';
-
+const JS_RUNTIMES = process.env.JS_RUNTIMES || '';                     // ej. "node" (en Termux)
 if (!API_KEY || API_KEY.length < 16) {
   console.error('❌ Falta la variable API_KEY (mínimo 16 caracteres). El servicio no arranca sin clave.');
   process.exit(1);
@@ -172,6 +172,9 @@ function baseArgs() {
   ];
   if (PROXY) a.push('--proxy', PROXY);
   if (cookiesPath) a.push('--cookies', cookiesPath);
+  for (const r of JS_RUNTIMES.split(',').map((s) => s.trim()).filter(Boolean)) {
+    if (/^(deno|node|bun|quickjs)(:[\w\/.\-]+)?$/.test(r)) a.push('--js-runtimes', r);
+  }
   return a;
 }
 
